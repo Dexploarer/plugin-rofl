@@ -1,6 +1,42 @@
 # ROFL Plugin
 
-The ROFL plugin provides integration with the ROFL `appd` service for cryptographic key generation and management. It allows agents to generate various types of cryptographic keys through a Unix domain socket connection to the ROFL service.
+The ROFL plugin provides integration with the [Oasis ROFL (Runtime OFfchain Logic)](https://oasis.net/decentralized-ai) framework for secure cryptographic key generation and management. It enables Eliza agents to generate various types of cryptographic keys through a Unix domain socket connection to the ROFL service running in a Trusted Execution Environment (TEE).
+
+## About ROFL & Oasis Protocol
+
+**ROFL (Runtime OFfchain Logic)** is Oasis Protocol's framework for building trustless offchain applications with onchain verifiability. ROFL enables developers to:
+
+- **Run apps offchain** with heavy computation while maintaining **onchain trust**
+- **Ensure privacy** through Trusted Execution Environments (TEEs) 
+- **Maintain verifiability** with cryptographic proofs for offchain computations
+- **Access any API or AI model** with confidential data processing
+- **Deploy on any blockchain** with ready-made templates
+
+### Key Benefits of ROFL:
+- **Private & Decentralized**: No performance penalty with offchain processing
+- **Verifiable**: Cryptographic proof for all computations  
+- **Confidential**: Protects sensitive data in TEEs
+- **Efficient**: Reduces gas costs significantly
+- **Trustless**: No need for third-party trust
+- **Flexible**: Supports AI agents, inference, oracles, bridges, and more
+
+### ROFL Use Cases:
+- **AI Agents & AI Inference/Training**: Build autonomous agents with private data processing
+- **Oracles, Bridges & Light Clients**: Connect blockchains securely and privately  
+- **Intent Solvers & Chain Abstraction**: Simplify cross-chain interactions
+- **Defense in Depth**: Enhanced security for sequencers and ZK-provers
+- **Private Trading**: Selectively encrypt trading parameters to avoid MEV
+
+Learn more at [oasis.net/decentralized-ai](https://oasis.net/decentralized-ai)
+
+### ROFL Mainnet & TDX Support
+
+**ROFL mainnet is now live!** The framework supports Intel's latest confidential computing technology, **Trusted Domain Extension (TDX)**, providing enhanced security and performance for TEE applications. This enables:
+
+- **Trustless offchain apps** with verifiable execution
+- **Enhanced privacy** through hardware-level isolation
+- **Streamlined TEE development** with ready-made templates
+- **Limitless composability** - anything that can be written in software can be a ROFL application
 
 ## Features
 
@@ -47,8 +83,15 @@ The plugin includes comprehensive error handling:
 
 ## Security Considerations
 
-- All communication with the ROFL service is done through a Unix domain socket
-- Keys are generated securely by the ROFL service
+The ROFL plugin leverages Oasis Protocol's robust security model:
+
+- **Trusted Execution Environment (TEE)**: All operations run within Intel TDX-enabled secure enclaves
+- **Unix Domain Socket**: Secure local communication via `/run/rofl-appd.sock`
+- **Cryptographic Verification**: All offchain computations are cryptographically verifiable
+- **Hardware-level Isolation**: TDX provides hardware-enforced confidentiality and integrity
+- **No Third-party Trust**: Trustless execution without relying on external validators
+- **Private Key Security**: Keys are generated and stored securely within the TEE environment
+- **Selective Encryption**: Sensitive data remains encrypted and protected from MEV attacks
 
 ## Testing with Eliza Agent UI
 
@@ -96,6 +139,19 @@ This section guides you through testing the Eliza Agent UI with a deployed ROFL 
    - Copy the generated public address
    - You can fund this address on the Oasis network and utilize other plugins like Accumulated Finance, Bitprotocol, Neby, or Thorn to interact with the agent wallet via the agent UI.
    - Visit [Oasis Explorer](https://explorer.oasis.io/) to get more information about the agent wallet.
+
+## Additional Resources
+
+### Official Oasis Links
+- **Oasis ROFL Framework**: [oasis.net/decentralized-ai](https://oasis.net/decentralized-ai)
+- **Oasis SDK**: [github.com/oasisprotocol/oasis-sdk](https://github.com/oasisprotocol/oasis-sdk)
+- **Oasis CLI**: [github.com/oasisprotocol/cli/releases](https://github.com/oasisprotocol/cli/releases)
+- **ROFL Documentation**: [docs.oasis.io/general/manage-tokens/cli/rofl](https://docs.oasis.io/general/manage-tokens/cli/rofl)
+- **ROFL Deployment Guide**: [docs.oasis.io/build/rofl/deployment](https://docs.oasis.io/build/rofl/deployment)
+
+### Network Resources
+- **Oasis Explorer**: [explorer.oasis.io](https://explorer.oasis.io/)
+- **Testnet Faucet**: [faucet.testnet.oasis.dev](https://faucet.testnet.oasis.dev/)
 
 ### Troubleshooting
 
