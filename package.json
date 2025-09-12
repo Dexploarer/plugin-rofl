@@ -72,9 +72,17 @@
   "agentConfig": {
     "pluginType": "elizaos:plugin:1.0.0",
     "pluginParameters": {
-      "API_KEY": {
+      "ROFL_PLUGIN_ENABLED": {
         "type": "string",
-        "description": "API key for the service"
+        "description": "Enable the ROFL plugin (required)",
+        "required": true,
+        "default": "true"
+      },
+      "MOCK_ROFL_SERVICE": {
+        "type": "string",
+        "description": "Enable mock mode for development/testing - bypasses actual ROFL service (optional)",
+        "required": false,
+        "default": "false"
       }
     }
   },

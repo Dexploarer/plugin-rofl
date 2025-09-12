@@ -50,13 +50,49 @@ Learn more at [oasis.net/decentralized-ai](https://oasis.net/decentralized-ai)
 
 ## Configuration
 
-To enable the ROFL plugin, set the following environment variable:
+### Environment Variables
+
+The ROFL plugin requires the following environment variables:
+
+#### Required Variables
 
 ```bash
+# Enable the ROFL plugin
 ROFL_PLUGIN_ENABLED=true
 ```
 
-The plugin requires the ROFL service to be running and accessible via the Unix domain socket at `/run/rofl-appd.sock`.
+#### Optional Variables
+
+```bash
+# Enable mock mode for development/testing (bypasses actual ROFL service)
+MOCK_ROFL_SERVICE=true
+```
+
+### System Requirements
+
+- **ROFL Service**: The plugin requires the ROFL service to be running and accessible via the Unix domain socket at `/run/rofl-appd.sock`
+- **TEE Environment**: For production use, the application should be deployed in a Trusted Execution Environment with Intel TDX support
+- **Development Mode**: When `MOCK_ROFL_SERVICE=true`, the plugin will use a mock private key for testing without requiring the actual ROFL service
+
+### ROFL Deployment Configuration
+
+When deploying with ROFL, the following secrets should be configured using the Oasis CLI:
+
+```bash
+# Basic Eliza Configuration
+oasis rofl secret set CHARACTERS "characters/your-character.character.json"
+oasis rofl secret set SERVER_PORT "3000"
+oasis rofl secret set UI_PORT "5173"
+oasis rofl secret set OPENAI_API_KEY "sk-proj-YOUR_API_KEY"
+
+# ROFL Plugin Configuration
+oasis rofl secret set ROFL_PLUGIN_ENABLED "true"
+
+# Update the ROFL application after setting secrets
+oasis rofl update
+```
+
+For a complete list of available configuration options, refer to the [QUICKSTART.md](./QUICKSTART.md) file.
 
 ## Usage
 
