@@ -1,7 +1,7 @@
 {
   "name": "@elizaos/plugin-rofl",
   "description": "Rofl plugin for ElizaOS",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -60,7 +60,6 @@
     "build": "tsc --noEmit && tsup",
     "test": "vitest run",
     "lint": "prettier --write ./src",
-    "publish": "elizaos publish",
     "format": "prettier --write ./src",
     "format:check": "prettier --check ./src"
   },
