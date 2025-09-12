@@ -1,14 +1,14 @@
 {
   "name": "plugin-rofl",
   "description": "Rofl plugin for ElizaOS",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "packageType": "plugin",
   "platform": "node",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "elizaos",
   "keywords": [
     "plugin",
@@ -39,8 +39,8 @@
     "tsup.config.ts"
   ],
   "dependencies": {
-    "@elizaos/cli": "workspace:*",
-    "@elizaos/core": "workspace:*",
+    "@elizaos/cli": "^1.5.8",
+    "@elizaos/core": "^1.5.8",
     "whatwg-url": "7.1.0",
     "axios": "^1.9.0"
   },

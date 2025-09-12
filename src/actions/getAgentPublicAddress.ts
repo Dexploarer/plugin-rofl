@@ -5,11 +5,9 @@ import {
   type IAgentRuntime,
   type Memory,
   type State,
-  TemplateType,
-  composePromptFromState,
   logger,
   ModelType,
-  parseJSONObjectFromText,
+  createActionResult,
 } from '@elizaos/core';
 // import { captureError } from "@elizaos/sentry";
 import { RoflService } from '../services/rofl.ts';
@@ -48,25 +46,10 @@ export const getAgentPublicAddressAction: Action = {
     runtime: IAgentRuntime,
     message: Memory,
     state: State | undefined,
-    _options: unknown,
+    _options,
     callback: HandlerCallback | undefined,
     _rs: Memory[] | undefined
   ) => {
-    const prompt = composePromptFromState({
-      state: state as State,
-      template: getAgentPublicAddressTemplate as unknown as TemplateType,
-    });
-    const modelResponse = await runtime.useModel(ModelType.TEXT_SMALL, {
-      prompt,
-    });
-    // const paramsJson = parseJSONObjectFromText(modelResponse) as RoflParams | { error: string };
-
-    // logger.debug("Parsed rofl params", paramsJson);
-    // if ('error' in paramsJson) {
-    // 	logger.warn(`Rofl: Model responded with error: ${paramsJson.error}`);
-    // 	throw new Error(paramsJson.error);
-    // }
-
     try {
       const wallet = await roflService.getAgentWallet(runtime.agentId);
 
@@ -82,10 +65,14 @@ To enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, 
       };
 
       if (callback) {
-        callback(responseContent);
+        await callback(responseContent);
       }
-
-      return responseContent;
+      return createActionResult({
+        success: true,
+        text: responseContent.text,
+        data: { publicAddress },
+        values: { publicAddress },
+      });
     } catch (error) {
       logger.error(`Error generating agent public address: ${(error as Error).message}`);
       // captureError(error as Error, {
@@ -99,10 +86,10 @@ To enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, 
       };
 
       if (callback) {
-        callback(errorContent);
+        await callback(errorContent);
       }
 
-      throw error;
+      return createActionResult({ success: false, error: error as Error });
     }
   },
   examples: [

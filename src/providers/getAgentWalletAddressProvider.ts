@@ -23,6 +23,6 @@ export const getAgentWalletAddressProvider: Provider = {
       values: {
         address: wallet.address,
       },
-    };
+    } as ProviderResult;
   },
 };
