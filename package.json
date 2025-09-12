@@ -1,7 +1,7 @@
 {
   "name": "@elizaos/plugin-rofl",
   "description": "Rofl plugin for ElizaOS",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -16,7 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/monilpat/plugin-rofl.git"
+    "url": "git+https://github.com/elizaos-plugins/plugin-rofl.git"
   },
   "homepage": "https://elizaos.ai",
   "bugs": {
@@ -41,8 +41,9 @@
   "dependencies": {
     "@elizaos/cli": "^1.5.8",
     "@elizaos/core": "^1.5.8",
-    "whatwg-url": "7.1.0",
-    "axios": "^1.9.0"
+    "axios": "^1.9.0",
+    "ethers": "^6.15.0",
+    "whatwg-url": "7.1.0"
   },
   "devDependencies": {
     "tsup": "8.5.0",

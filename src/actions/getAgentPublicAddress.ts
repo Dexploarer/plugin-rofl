@@ -8,10 +8,10 @@ import {
   logger,
   ModelType,
   createActionResult,
-} from '@elizaos/core';
+} from "@elizaos/core";
 // import { captureError } from "@elizaos/sentry";
-import { RoflService } from '../services/rofl.ts';
-import { getAgentPublicAddressTemplate } from '../templates.ts';
+import { RoflService } from "../services/rofl.ts";
+import { getAgentPublicAddressTemplate } from "../templates.ts";
 
 interface RoflParams {
   // TODO: add params here
@@ -20,20 +20,21 @@ interface RoflParams {
 const roflService = new RoflService();
 
 export const getAgentPublicAddressAction: Action = {
-  name: 'GET_AGENT_PUBLIC_ADDRESS',
+  name: "GET_AGENT_PUBLIC_ADDRESS",
   similes: [
-    'SHOW_AGENT_WALLET',
-    'AGENT_WALLET_ADDRESS',
-    'AGENT_PUBLIC_ADDRESS',
-    'GET_AGENT_WALLET',
-    'SHOW_AGENT_ADDRESS',
-    'AGENT_FUNDING_ADDRESS',
+    "SHOW_AGENT_WALLET",
+    "AGENT_WALLET_ADDRESS",
+    "AGENT_PUBLIC_ADDRESS",
+    "GET_AGENT_WALLET",
+    "SHOW_AGENT_ADDRESS",
+    "AGENT_FUNDING_ADDRESS",
   ],
-  description: "Display the agent's wallet public address for funding DeFi interactions",
+  description:
+    "Display the agent's wallet public address for funding DeFi interactions",
   validate: async (
     runtime: IAgentRuntime,
     _message: Memory,
-    _state: State | undefined
+    _state: State | undefined,
   ): Promise<boolean> => {
     try {
       await roflService.getAgentWallet(runtime.agentId);
@@ -48,7 +49,7 @@ export const getAgentPublicAddressAction: Action = {
     state: State | undefined,
     _options,
     callback: HandlerCallback | undefined,
-    _rs: Memory[] | undefined
+    _rs: Memory[] | undefined,
   ) => {
     try {
       const wallet = await roflService.getAgentWallet(runtime.agentId);
@@ -74,7 +75,9 @@ To enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, 
         values: { publicAddress },
       });
     } catch (error) {
-      logger.error(`Error generating agent public address: ${(error as Error).message}`);
+      logger.error(
+        `Error generating agent public address: ${(error as Error).message}`,
+      );
       // captureError(error as Error, {
       // 	action: "getAgentPublicAddress",
       // 	agent_id: runtime.agentId,
@@ -95,31 +98,31 @@ To enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, 
   examples: [
     [
       {
-        name: '{{user1}}',
+        name: "{{user1}}",
         content: {
           text: "Show me the agent's wallet address",
         },
       },
       {
-        name: '{{agentName}}',
+        name: "{{agentName}}",
         content: {
           text: "Here is your agent's wallet public address: **0x...**\n\nTo enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, Accumulated Finance), please fund this wallet address with the required tokens.",
-          action: 'GET_AGENT_PUBLIC_ADDRESS',
+          action: "GET_AGENT_PUBLIC_ADDRESS",
         },
       },
     ],
     [
       {
-        name: '{{user1}}',
+        name: "{{user1}}",
         content: {
           text: "What's the agent's funding address?",
         },
       },
       {
-        name: '{{agentName}}',
+        name: "{{agentName}}",
         content: {
           text: "Here is your agent's wallet public address: **0x...**\n\nTo enable this agent to interact with DeFi protocols (Neby, BitProtocol, Thorn, Accumulated Finance), please fund this wallet address with the required tokens.",
-          action: 'GET_AGENT_PUBLIC_ADDRESS',
+          action: "GET_AGENT_PUBLIC_ADDRESS",
         },
       },
     ],
