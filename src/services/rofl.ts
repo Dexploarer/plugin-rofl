@@ -7,7 +7,10 @@ import type { GenerateKeyPayload, GenerateKeyResponse } from "../types.ts";
 const DEFAULT_SOCKET_PATH = "/run/rofl-appd.sock";
 
 export class RoflService {
-  constructor(private readonly socketPath: string = process.env.ROFL_SOCKET_PATH || DEFAULT_SOCKET_PATH) {}
+  constructor(
+    private readonly socketPath: string = process.env.ROFL_SOCKET_PATH ||
+      DEFAULT_SOCKET_PATH,
+  ) {}
 
   private async checkSocketAvailability(): Promise<boolean> {
     return new Promise((resolve) => {
